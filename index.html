@@ -135,6 +135,7 @@
   .stat.expense .value { color: var(--expense); }
 
   .grid { display: grid; grid-template-columns: 360px 1fr; gap: 18px; align-items: start; }
+  .col-left > .card + .card { margin-top: 14px; }
 
   /* Form */
   label { display: block; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.02em; color: var(--muted); margin: 14px 0 6px; }
@@ -276,6 +277,13 @@
 
   @media (max-width: 820px) {
     .grid { grid-template-columns: 1fr; }
+    /* Di HP: form, kategori, riwayat, lalu target tabungan paling bawah */
+    .col-left { display: contents; }
+    .col-left > .card + .card { margin-top: 0; }
+    #form { order: 1; }
+    .card.bars { order: 2; }
+    #historyCard { order: 3; }
+    #goalCard { order: 4; }
   }
   @media (max-width: 640px) {
     .hero { padding: 22px 20px; }
@@ -426,7 +434,7 @@
     </div>
 
     <div class="grid">
-      <div>
+      <div class="col-left">
         <form class="card" id="form" autocomplete="off">
           <h2 id="formTitle">Tambah transaksi</h2>
           <div class="type-toggle">
@@ -450,13 +458,13 @@
           <button class="btn" type="button" id="btnCancel" style="display:none; margin-top:8px;">Batal ubah</button>
         </form>
 
-        <div class="card bars" style="margin-top:14px;">
+        <div class="card bars">
           <h2>Pengeluaran per kategori</h2>
           <div id="donut" class="donut-wrap"></div>
           <div id="bars"></div>
         </div>
 
-        <div class="card" style="margin-top:14px;">
+        <div class="card" id="goalCard">
           <h2>Target tabungan</h2>
           <div id="goalList"></div>
           <form class="goal-form" id="goalForm" autocomplete="off">
@@ -474,7 +482,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" id="historyCard">
         <h2>Riwayat transaksi</h2>
         <ul class="list" id="list"></ul>
       </div>
